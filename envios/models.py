@@ -67,5 +67,8 @@ class Paquete(models.Model):
 
         self.save(update_fields=['_estado', 'fecha_actualizacion'])
 
+    def cancelar(self):
+        self.transicionar_a(CANCELADO)
+        
     def __str__(self):
         return self.codigo

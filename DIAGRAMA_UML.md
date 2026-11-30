@@ -30,4 +30,29 @@ classDiagram
     }
 
     Paquete ..> TransicionEstadoInvalidaError : utiliza
+
+
+    class PaqueteViewSet {
+        +queryset
+        +serializer_class
+        +create(request)
+        +list(request)
+        +retrieve(request, pk)
+        +update(request, pk)
+        +partial_update(request, pk)
+        +ingresar_bodega(request, pk)
+        +despachar_ruta(request, pk)
+        +entregar(request, pk)
+        +cancelar(request, pk)
+    }
+
+    class PaqueteSerializer {
+        +Meta
+        +validate(attrs)
+    }
+
+    PaqueteViewSet ..> PaqueteSerializer : utiliza
+    PaqueteViewSet ..> Paquete : gestiona
+    PaqueteViewSet ..> TransicionEstadoInvalidaError : captura
+    PaqueteSerializer ..> Paquete : serializa
 ```

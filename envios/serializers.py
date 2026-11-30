@@ -18,3 +18,12 @@ class PaqueteSerializer(serializers.ModelSerializer):
             'fecha_creacion',
             'fecha_actualizacion',
         ]
+
+
+
+    def validate(self, attrs):
+        if self.instance is not None and "estado" in self.initial_data:
+            raise serializers.ValidationError(
+                {"estado": "No se permite modificar el estado directamente mediante PATCH o PUT."}
+            )
+        return attrs
