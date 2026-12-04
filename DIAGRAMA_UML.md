@@ -14,6 +14,10 @@ classDiagram
 
         +str estado
         +transicionar_a(nuevo_estado: str) None
+        +ingresar_a_bodega() None
+        +despachar_a_ruta() None
+        +marcar_entregado() None
+        +cancelar() None
 
         +CREADO
         +EN_BODEGA
@@ -47,8 +51,16 @@ classDiagram
     }
 
     class PaqueteSerializer {
+        <<ModelSerializer>>
+        +int id read_only
+        +str codigo
+        +str destinatario
+        +str direccion_destino
+        +str estado read_only
+        +datetime fecha_creacion read_only
+        +datetime fecha_actualizacion read_only
         +Meta
-        +validate(attrs)
+        +validate(attrs) dict
     }
 
     PaqueteViewSet ..> PaqueteSerializer : utiliza
