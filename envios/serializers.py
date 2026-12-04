@@ -18,6 +18,12 @@ class PaqueteSerializer(serializers.ModelSerializer):
             'fecha_creacion',
             'fecha_actualizacion',
         ]
+        read_only_fields = [
+            'id',
+            'estado',
+            'fecha_creacion',
+            'fecha_actualizacion',
+        ]
 
 
 

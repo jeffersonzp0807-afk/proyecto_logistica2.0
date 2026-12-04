@@ -69,6 +69,15 @@ class Paquete(models.Model):
 
     def cancelar(self):
         self.transicionar_a(CANCELADO)
-        
+
+    def ingresar_a_bodega(self):
+        self.transicionar_a(EN_BODEGA)
+
+    def despachar_a_ruta(self):
+        self.transicionar_a(EN_RUTA)
+
+    def marcar_entregado(self):
+        self.transicionar_a(ENTREGADO)
+
     def __str__(self):
         return self.codigo
