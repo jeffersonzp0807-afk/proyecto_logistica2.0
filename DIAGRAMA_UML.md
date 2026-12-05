@@ -1,9 +1,7 @@
-
 # DIAGRAMA DE CLASES UML
 
 ```mermaid
 classDiagram
-
     class Paquete {
         +str codigo
         +str destinatario
@@ -11,21 +9,18 @@ classDiagram
         -str _estado
         +datetime fecha_creacion
         +datetime fecha_actualizacion
-
         +str estado
+        +str CREADO
+        +str EN_BODEGA
+        +str EN_RUTA
+        +str ENTREGADO
+        +str CANCELADO
+        +dict TRANSICIONES_PERMITIDAS
         +transicionar_a(nuevo_estado: str) None
         +ingresar_a_bodega() None
         +despachar_a_ruta() None
         +marcar_entregado() None
         +cancelar() None
-
-        +CREADO
-        +EN_BODEGA
-        +EN_RUTA
-        +ENTREGADO
-        +CANCELADO
-
-        +TRANSICIONES_PERMITIDAS
     }
 
     class TransicionEstadoInvalidaError {
@@ -33,21 +28,20 @@ classDiagram
         +TransicionEstadoInvalidaError(mensaje: str)
     }
 
-    Paquete ..> TransicionEstadoInvalidaError : utiliza
-
+    Paquete ..> TransicionEstadoInvalidaError : lanza
 
     class PaqueteViewSet {
-        +queryset
-        +serializer_class
-        +create(request)
-        +list(request)
-        +retrieve(request, pk)
-        +update(request, pk)
-        +partial_update(request, pk)
-        +ingresar_bodega(request, pk)
-        +despachar_ruta(request, pk)
-        +entregar(request, pk)
-        +cancelar(request, pk)
+        +QuerySet queryset
+        +Serializer serializer_class
+        +create(request) Response
+        +list(request) Response
+        +retrieve(request, pk) Response
+        +update(request, pk) Response
+        +partial_update(request, pk) Response
+        +ingresar_bodega(request, pk) Response
+        +despachar_ruta(request, pk) Response
+        +entregar(request, pk) Response
+        +cancelar(request, pk) Response
     }
 
     class PaqueteSerializer {
@@ -59,12 +53,11 @@ classDiagram
         +str estado read_only
         +datetime fecha_creacion read_only
         +datetime fecha_actualizacion read_only
-        +Meta
-        +validate(attrs) dict
+        +Meta Meta
+        +validate(attrs: dict) dict
     }
 
     PaqueteViewSet ..> PaqueteSerializer : utiliza
     PaqueteViewSet ..> Paquete : gestiona
     PaqueteViewSet ..> TransicionEstadoInvalidaError : captura
-    PaqueteSerializer ..> Paquete : serializa
-```
+    PaqueteSerializer ..> Paquete : serializa y bloquea estado en PATCH/PUT
